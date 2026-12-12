@@ -1,0 +1,1510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EmailNova — Enterprise Bulk SMTP &amp; Email Marketing Platform</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --bg-dark: #050B1A;
+      --bg-dark-card: #0C152C;
+      --bg-light: #F8FAFC;
+      --surface: #FFFFFF;
+      --primary: #2563EB;
+      --primary-dark: #1D4ED8;
+      --accent: #F59E0B;
+      --wa: #22C55E;
+      --wa-dark: #16A34A;
+      --text-dark: #0F172A;
+      --text-body: #475569;
+      --border: #E2E8F0;
+      --border-dark: rgba(255, 255, 255, 0.12);
+      --radius-lg: 20px;
+      --radius-md: 12px;
+      --shadow-sm: 0 4px 14px rgba(15, 23, 42, 0.05);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      color: var(--text-dark);
+      background-color: var(--surface);
+      line-height: 1.6;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ul {
+      list-style: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 84px 0;
+    }
+
+    .section-soft {
+      background-color: var(--bg-light);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-header {
+      text-align: center;
+      max-width: 660px;
+      margin: 0 auto 50px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #EFF6FF;
+      color: var(--primary);
+      margin-bottom: 14px;
+    }
+
+    .section-header h2 {
+      font-size: clamp(1.75rem, 3.5vw, 2.5rem);
+      font-weight: 800;
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+      margin-bottom: 12px;
+      color: var(--text-dark);
+    }
+
+    .section-header p {
+      color: var(--text-body);
+      font-size: 1.02rem;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      font-weight: 600;
+      font-size: 0.96rem;
+      padding: 13px 26px;
+      border-radius: var(--radius-md);
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, #F59E0B, #EA580C);
+      color: #FFFFFF;
+      font-weight: 700;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.35);
+    }
+
+    .btn-wa {
+      background: var(--wa);
+      color: #FFFFFF;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.3);
+    }
+
+    .btn-wa:hover {
+      background: var(--wa-dark);
+    }
+
+    .btn-full {
+      width: 100%;
+    }
+
+    /* NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(5, 11, 26, 0.94);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .nav-inner {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #FFFFFF;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #3B82F6, #1D4ED8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #FFFFFF;
+    }
+
+    .brand span {
+      color: #60A5FA;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: #CBD5E1;
+      font-size: 0.94rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover {
+      color: #FFFFFF;
+    }
+
+    .menu-toggle {
+      display: none;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid var(--border-dark);
+      color: #FFFFFF;
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .mobile-menu {
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+      padding: 20px;
+      background: #081229;
+      border-top: 1px solid var(--border-dark);
+    }
+
+    .mobile-menu.open {
+      display: flex;
+    }
+
+    .mobile-menu a {
+      color: #E2E8F0;
+      font-weight: 500;
+      padding: 8px 0;
+    }
+
+    /* HERO */
+    .hero {
+      background: radial-gradient(circle at 85% 15%, rgba(37, 99, 235, 0.28), transparent 45%),
+                  radial-gradient(circle at 10% 80%, rgba(245, 158, 11, 0.12), transparent 40%),
+                  var(--bg-dark);
+      color: #FFFFFF;
+      padding: 132px 0 88px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      background: rgba(59, 130, 246, 0.16);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      color: #93C5FD;
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4.2vw, 3.35rem);
+      font-weight: 800;
+      line-height: 1.14;
+      letter-spacing: -0.025em;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .highlight {
+      background: linear-gradient(90deg, #60A5FA, #FBBF24);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-desc {
+      color: #94A3B8;
+      font-size: 1.06rem;
+      margin-bottom: 30px;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 28px;
+    }
+
+    .hero-checks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      font-size: 0.88rem;
+      color: #CBD5E1;
+    }
+
+    /* LIVE SERVER STATUS CARD */
+    .status-card {
+      background: var(--bg-dark-card);
+      border: 1px solid var(--border-dark);
+      border-radius: 22px;
+      padding: 26px;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    .status-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dots i {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      display: block;
+    }
+
+    .live-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: #4ADE80;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.3);
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    .metrics-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .metric-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .metric-label {
+      font-size: 0.8rem;
+      color: #94A3B8;
+      margin-bottom: 4px;
+    }
+
+    .metric-val {
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: #FFFFFF;
+    }
+
+    .dns-box {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border-dark);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      overflow: hidden;
+      margin: 10px 0;
+    }
+
+    .progress-fill {
+      width: 96%;
+      height: 100%;
+      background: linear-gradient(90deg, #3B82F6, #22C55E);
+    }
+
+    .dns-tags {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.76rem;
+      color: #94A3B8;
+      font-weight: 600;
+    }
+
+    .bonus-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(37, 99, 235, 0.15);
+      border: 1px solid rgba(59, 130, 246, 0.35);
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+
+    /* STATS STRIP */
+    .stats-bar {
+      background: var(--bg-light);
+      border-bottom: 1px solid var(--border);
+      padding: 34px 0;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+      text-align: center;
+    }
+
+    .stat-item h3 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      line-height: 1.1;
+    }
+
+    .stat-item p {
+      font-size: 0.88rem;
+      color: var(--text-body);
+      margin-top: 4px;
+    }
+
+    /* CARDS & GRIDS */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: #BFDBFE;
+    }
+
+    .card-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: 12px;
+      background: #EFF6FF;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .card p {
+      font-size: 0.92rem;
+      color: var(--text-body);
+    }
+
+    .split-layout {
+      display: grid;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 48px;
+      align-items: center;
+    }
+
+    .benefit-list {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin: 24px 0 30px;
+    }
+
+    .benefit-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .benefit-list strong {
+      display: block;
+      font-size: 0.98rem;
+      color: var(--text-dark);
+    }
+
+    .benefit-list span {
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    /* PRICING */
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .price-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .price-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .price-card.featured {
+      background: linear-gradient(180deg, #061029 0%, #0C1E4A 100%);
+      color: #FFFFFF;
+      border: 2px solid var(--accent);
+      box-shadow: 0 24px 50px rgba(6, 16, 41, 0.28);
+    }
+
+    .badge-top {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #F59E0B, #EA580C);
+      color: #FFFFFF;
+      font-size: 0.74rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 5px 16px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-size: 1.25rem;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .plan-sub {
+      font-size: 0.88rem;
+      color: var(--text-body);
+    }
+
+    .featured .plan-sub {
+      color: #94A3B8;
+    }
+
+    .price-tag {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1;
+      margin: 20px 0 8px;
+    }
+
+    .featured .price-tag {
+      color: #FBBF24;
+    }
+
+    .price-tag small {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .plan-meta {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--text-body);
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .featured .plan-meta {
+      color: #CBD5E1;
+      border-bottom-color: var(--border-dark);
+    }
+
+    .plan-features {
+      margin: 22px 0 30px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      flex-grow: 1;
+    }
+
+    .plan-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.93rem;
+    }
+
+    /* PROMO BANNER */
+    .promo-banner {
+      background: linear-gradient(135deg, #050B1A 0%, #1E3A8A 100%);
+      border-radius: 26px;
+      padding: 46px;
+      color: #FFFFFF;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .promo-checks {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 22px;
+      font-size: 0.9rem;
+      color: #E2E8F0;
+    }
+
+    .promo-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 20px;
+      padding: 30px 24px;
+      text-align: center;
+    }
+
+    /* TABLE & FAQ */
+    .table-wrap {
+      overflow-x: auto;
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 600px;
+    }
+
+    th, td {
+      padding: 16px 22px;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    th {
+      background: #061029;
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    th.col-nova {
+      background: var(--primary);
+    }
+
+    td.col-nova {
+      background: #F8FAFF;
+      font-weight: 600;
+      color: var(--text-dark);
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    .faq-list {
+      max-width: 780px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    details.faq-item {
+      background: #FFFFFF;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    details.faq-item summary {
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item p {
+      margin-top: 12px;
+      color: var(--text-body);
+      font-size: 0.94rem;
+    }
+
+    /* FOOTER & FLOAT */
+    .footer {
+      background: var(--bg-dark);
+      color: #94A3B8;
+      padding: 70px 0 30px;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr 0.8fr 1fr;
+      gap: 40px;
+      padding-bottom: 40px;
+      border-bottom: 1px solid var(--border-dark);
+    }
+
+    .footer h4 {
+      color: #FFFFFF;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .footer ul {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.92rem;
+    }
+
+    .footer a:hover {
+      color: #FBBF24;
+    }
+
+    .footer-bottom {
+      padding-top: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 0.86rem;
+    }
+
+    .wa-float {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: var(--wa);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 25px rgba(34, 197, 94, 0.45);
+      z-index: 999;
+      transition: transform 0.2s ease;
+    }
+
+    .wa-float:hover {
+      transform: scale(1.08);
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 11, 26, 0.75);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 2000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: #FFFFFF;
+      width: 100%;
+      max-width: 440px;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+    }
+
+    .modal-top {
+      background: #061029;
+      color: #FFFFFF;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 1.05rem;
+    }
+
+    .modal-close-btn {
+      background: none;
+      border: none;
+      color: #94A3B8;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-form {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text-dark);
+    }
+
+    .input-group input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .input-group input:focus {
+      border-color: var(--primary);
+    }
+
+    .input-group input[readonly] {
+      background: #F1F5F9;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    /* RESPONSIVE BREAKPOINTS */
+    @media (max-width: 992px) {
+      .hero-grid,
+      .split-layout,
+      .promo-banner {
+        grid-template-columns: 1fr;
+      }
+
+      .grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .pricing-grid {
+        grid-template-columns: 1fr;
+        max-width: 480px;
+        margin: 0 auto;
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .nav-links,
+      .nav-cta {
+        display: none;
+      }
+
+      .menu-toggle {
+        display: flex;
+      }
+
+      .section {
+        padding: 64px 0;
+      }
+
+      .hero {
+        padding: 112px 0 64px;
+        text-align: center;
+      }
+
+      .hero-desc {
+        margin-left: auto;
+        margin-right: auto;
+      }
+
+      .hero-actions,
+      .hero-checks {
+        justify-content: center;
+      }
+
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .grid-4,
+      .grid-2,
+      .promo-checks,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .promo-banner {
+        padding: 28px 20px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-actions .btn {
+        width: 100%;
+      }
+      .metrics-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand">
+        <div class="brand-logo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+        </div>
+        Email<span>Nova</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#solutions">Solutions</a>
+        <a href="#why-us">Why Us</a>
+        <a href="#pricing">USDT Plans</a>
+        <a href="#verification">Verification</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-cta">
+        <a href="https://wa.me." target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.88rem;">
+          Book Free Demo
+        </a>
+      </div>
+
+      <button class="menu-toggle" id="menuBtn" aria-label="Toggle Menu">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#solutions">Solutions</a>
+      <a href="#why-us">Why EmailNova</a>
+      <a href="#pricing">USDT Pricing</a>
+      <a href="#verification">Verification Offer</a>
+      <a href="#faq">FAQ</a>
+      <a href="https://wa.me." target="_blank" class="btn btn-primary btn-full">Book Free Demo</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section id="home" class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-badge">⚡ Complete Email Marketing Solutions Under One Roof</div>
+        <h1>Land Directly in the <span class="highlight">Primary Inbox</span> at Scale</h1>
+        <p class="hero-desc">
+          High-deliverability Bulk SMTP Servers with pre-warmed dedicated IPs, automatic IP rotation, 99.5% list verification, and FREE sender software on all 100K+ packages.
+        </p>
+
+        <div class="hero-actions">
+          <a href="https://wa.me." target="_blank" class="btn btn-wa">
+            Chat on WhatsApp
+          </a>
+          <a href="#pricing" class="btn btn-accent">View USDT Plans →</a>
+        </div>
+
+        <div class="hero-checks">
+          <span>✔ SPF, DKIM &amp; DMARC Configured</span>
+          <span>✔ Fast USDT Activation</span>
+        </div>
+      </div>
+
+      <div class="status-card">
+        <div class="status-top">
+          <div class="dots">
+            <i style="background:#EF4444"></i>
+            <i style="background:#F59E0B"></i>
+            <i style="background:#22C55E"></i>
+          </div>
+          <span class="live-pill">● SMTP Cluster Healthy</span>
+        </div>
+
+        <div class="metrics-row">
+          <div class="metric-box">
+            <div class="metric-label">Primary Inbox Rate</div>
+            <div class="metric-val">99.2% <span style="font-size:0.85rem; color:#4ADE80;">▲</span></div>
+          </div>
+          <div class="metric-box">
+            <div class="metric-label">Sender Score</div>
+            <div class="metric-val" style="color:#FBBF24;">98 / 100</div>
+          </div>
+        </div>
+
+        <div class="dns-box">
+          <div style="display:flex; justify-content:space-between; font-size:0.82rem;">
+            <span style="color:#94A3B8;">Dedicated IP Pool Rotation</span>
+            <span style="color:#60A5FA; font-weight:700;">Active (4 Nodes)</span>
+          </div>
+          <div class="progress-bar"><div class="progress-fill"></div></div>
+          <div class="dns-tags">
+            <span>SPF: PASS</span>
+            <span>DKIM: PASS</span>
+            <span>DMARC: PASS</span>
+            <span>rDNS: OK</span>
+          </div>
+        </div>
+
+        <div class="bonus-strip">
+          <div>
+            <div style="font-weight:700; font-size:0.92rem; color:#FFFFFF;">Free Bulk Sender Software</div>
+            <div style="font-size:0.78rem; color:#94A3B8;">Included free with 100K+ SMTP plans</div>
+          </div>
+          <span style="background:#F59E0B; color:#050B1A; font-weight:800; font-size:0.74rem; padding:4px 10px; border-radius:6px;">FREE</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATS BAR -->
+  <section class="stats-bar">
+    <div class="container stats-grid">
+      <div class="stat-item">
+        <h3>50M+</h3>
+        <p>Emails Delivered Monthly</p>
+      </div>
+      <div class="stat-item">
+        <h3 style="color:var(--primary);">99.9%</h3>
+        <p>SMTP Server Uptime</p>
+      </div>
+      <div class="stat-item">
+        <h3>1,400+</h3>
+        <p>Active Global Senders</p>
+      </div>
+      <div class="stat-item">
+        <h3 style="color:var(--accent);">24/7</h3>
+        <p>Live WhatsApp Support</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section id="solutions" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill">Our Solutions</span>
+        <h2>Everything You Need Under One Roof</h2>
+        <p>Clean databases, send high-volume campaigns, and maximize conversions without shared server limits.</p>
+      </div>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2"></rect><rect x="2" y="14" width="20" height="8" rx="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+          </div>
+          <h3>Bulk SMTP Servers</h3>
+          <p>High-speed, pre-warmed SMTP relays with automated IP rotation engineered for mass campaigns.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line></svg>
+          </div>
+          <h3>Free Sender Software</h3>
+          <p>Campaign manager with HTML templates, spintax, and smart throttling—included free on 100K+ plans.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path><polyline points="9 12 11 14 15 10"></polyline></svg>
+          </div>
+          <h3>Email Verification</h3>
+          <p>Scrub invalid emails, disposable domains, and spam traps with 99.5% accuracy before sending.</p>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+          </div>
+          <h3>SMTP &amp; REST API</h3>
+          <p>Ready-to-use credentials for Mailwizz, Mumara, GMass, or your own custom SaaS application.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE EMAILNOVA -->
+  <section id="why-us" class="section section-soft">
+    <div class="container split-layout">
+      <div>
+        <span class="pill">Why EmailNova</span>
+        <h2 style="font-size: clamp(1.7rem, 3.2vw, 2.35rem); font-weight: 800; line-height: 1.2; margin-bottom: 14px;">Built for Marketers, Developers &amp; Agencies</h2>
+        <p style="color: var(--text-body);">Shared email tools freeze accounts on cold outreach. EmailNova gives you dedicated infrastructure built for primary inbox placement.</p>
+
+        <ul class="benefit-list">
+          <li>
+            <span style="color:var(--primary); font-weight:800;">✔</span>
+            <div>
+              <strong>Done-For-You DNS Authentication</strong>
+              <span>SPF, DKIM, DMARC &amp; rDNS configured by our team at zero extra charge.</span>
+            </div>
+          </li>
+          <li>
+            <span style="color:var(--primary); font-weight:800;">✔</span>
+            <div>
+              <strong>Lowest Cost Per Thousand Emails</strong>
+              <span>Maximize campaign ROI without expensive monthly SaaS limits.</span>
+            </div>
+          </li>
+          <li>
+            <span style="color:var(--primary); font-weight:800;">✔</span>
+            <div>
+              <strong>Fast USDT Crypto Checkout</strong>
+              <span>Instant activation via TRC20 / BEP20 USDT with zero banking friction.</span>
+            </div>
+          </li>
+        </ul>
+
+        <a href="https://wa.me." target="_blank" class="btn btn-primary">
+          Consult Our Team →
+        </a>
+      </div>
+
+      <div class="grid-2">
+        <div class="card">
+          <h3 style="color: var(--primary);">📢 Affiliate Marketers</h3>
+          <p>Scale high-converting offers with warm IP rotation that keeps campaigns out of spam.</p>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--primary);">🛒 E-Commerce Stores</h3>
+          <p>Drive repeat sales through flash-sale blasts, product launches, and newsletters.</p>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--primary);">💻 SaaS &amp; Developers</h3>
+          <p>Deliver instant OTPs, password resets, and system alerts with zero latency.</p>
+        </div>
+        <div class="card">
+          <h3 style="color: var(--primary);">🏢 Digital Agencies</h3>
+          <p>Run multiple client outreach campaigns seamlessly with dedicated sending domains.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING SECTION -->
+  <section id="pricing" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill">USDT Pricing Plans</span>
+        <h2>Flexible Bulk Email SMTP Packages</h2>
+        <p>Get <strong>FREE Email Sender Software</strong> above 100K credits. All prices are strictly in <strong>USDT</strong>.</p>
+      </div>
+
+      <div class="pricing-grid">
+        <div class="price-card">
+          <div class="plan-name">Starter SMTP 100K</div>
+          <div class="plan-sub">Ideal for startups &amp; growing outreach</div>
+          <div class="price-tag">39 <small>USDT</small></div>
+          <div class="plan-meta">1 Month Validity • 4,000 Emails/Day</div>
+
+          <ul class="plan-features">
+            <li><span style="color:var(--wa); font-weight:700;">✔</span> <strong>100,000</strong> Email Credits</li>
+            <li><span style="color:var(--wa); font-weight:700;">✔</span> <strong>4,000</strong> Daily Sending Limit</li>
+            <li><span style="color:var(--wa); font-weight:700;">✔</span> <strong>FREE</strong> Email Sender Software</li>
+            <li><span style="color:var(--wa); font-weight:700;">✔</span> SPF, DKIM &amp; DMARC Setup</li>
+            <li><span style="color:var(--wa); font-weight:700;">✔</span> 24/7 WhatsApp Support</li>
+          </ul>
+
+          <button type="button" class="btn btn-primary btn-full order-btn" data-plan="Starter SMTP 100K (39 USDT)">
+            Buy Now
+          </button>
+        </div>
+
+        <div class="price-card featured">
+          <div class="badge-top">Best Value</div>
+          <div class="plan-name">Growth SMTP 300K</div>
+          <div class="plan-sub">Most popular for high-volume senders</div>
+          <div class="price-tag">119 <small>USDT</small></div>
+          <div class="plan-meta">1 Month Validity • 15,000 Emails/Day</div>
+
+          <ul class="plan-features">
+            <li><span style="color:#FBBF24; font-weight:700;">✔</span> <strong>300,000</strong> Email Credits</li>
+            <li><span style="color:#FBBF24; font-weight:700;">✔</span> <strong>15,000</strong> Daily Sending Limit</li>
+            <li><span style="color:#FBBF24; font-weight:700;">✔</span> <strong>FREE</strong> Pro Sender Software</li>
+            <li><span style="color:#FBBF24; font-weight:700;">✔</span> Pre-Warmed IP Rotation</li>
+            <li><span style="color:#FBBF24; font-weight:700;">✔</span> Custom Tracking Domain</li>
+          </ul>
+
+          <button type="button" class="btn btn-accent btn-full order-btn" data-plan="Growth SMTP 300K (119 USDT)">
+            Buy Now
+          </button>
+        </div>
+
+        <div class="price-card">
+          <div class="plan-name">Enterprise SMTP 1M</div>
+          <div class="plan-sub">Built for agencies &amp; mass broadcasters</div>
+          <div class="price-tag">299 <small>USDT</small></div>
+          <div class="plan-meta">1 Month Validity • 40,000 Emails/Day</div>
+
+          <ul class="plan-features">
+            <li><span style="color:var(--wa); font-weight:700;">✔</span> <strong>1,000,000</strong> Email Credits</li>
+            <li><span style="color:var(--wa); font-weight:700;">✔</span> <strong>40,000</strong> Daily Sending Limit</li>
+            <li><span style="color:var(--wa); font-weight:700;">✔</span> <strong>FREE</strong> Unlimited Sender Software</li>
+            <li><span style="color:var(--wa); font-weight:700;">✔</span> Multiple Dedicated IPs</li>
+            <li><span style="color:var(--wa); font-weight:700;">✔</span> Dedicated Account Manager</li>
+          </ul>
+
+          <button type="button" class="btn btn-primary btn-full order-btn" data-plan="Enterprise SMTP 1M (299 USDT)">
+            Buy Now
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SPECIAL EMAIL VERIFICATION OFFER -->
+  <section id="verification" class="section" style="padding-top: 0;">
+    <div class="container">
+      <div class="promo-banner">
+        <div>
+          <span style="display:inline-block; background:#F59E0B; color:#050B1A; font-weight:800; font-size:0.76rem; padding:6px 14px; border-radius:999px; margin-bottom:16px;">
+            ✨ SPECIAL EMAIL VERIFICATION OFFER
+          </span>
+          <h2 style="font-size: clamp(1.6rem, 3vw, 2.2rem); font-weight: 800; line-height: 1.2; margin-bottom: 12px;">
+            Clean Your Mailing Lists &amp; Stop Hard Bounces
+          </h2>
+          <p style="color: #CBD5E1; font-size: 0.98rem;">
+            Protect your SMTP reputation before sending. Our multi-layer verification engine removes invalid mailboxes, disposable addresses, and spam traps with 99.5% accuracy.
+          </p>
+          <div class="promo-checks">
+            <div><span style="color:#FBBF24;">✔</span> Syntax &amp; MX Validation</div>
+            <div><span style="color:#FBBF24;">✔</span> Live SMTP Server Ping</div>
+            <div><span style="color:#FBBF24;">✔</span> Spam Trap Filter</div>
+            <div><span style="color:#FBBF24;">✔</span> Clean CSV Download</div>
+          </div>
+        </div>
+
+        <div class="promo-box">
+          <div style="font-size:0.78rem; font-weight:700; color:#FBBF24; text-transform:uppercase; letter-spacing:0.06em;">Bulk List Cleaning Deal</div>
+          <h3 style="font-size:1.35rem; font-weight:800; margin-top:8px;">100,000 Verifications</h3>
+          <div style="font-size:2.9rem; font-weight:800; color:#FBBF24; line-height:1.1; margin:10px 0;">25 <span style="font-size:1.1rem;">USDT</span></div>
+          <p style="font-size:0.84rem; color:#CBD5E1; margin-bottom:20px;">One-time payment • Credits never expire</p>
+          <button type="button" class="btn btn-accent btn-full order-btn" data-plan="100,000 Email Verification Offer (25 USDT)">
+            Claim Verification Offer
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARISON TABLE -->
+  <section id="comparison" class="section section-soft">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill">Feature Comparison</span>
+        <h2>EmailNova vs. Standard Email Providers</h2>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Platform Feature</th>
+              <th class="col-nova">EmailNova Bulk SMTP</th>
+              <th>Standard Shared Providers</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Bulk &amp; Cold Outreach Friendly</strong></td>
+              <td class="col-nova">✔ Yes, Built for Mass Sending</td>
+              <td style="color:var(--text-body);">✖ Strict Account Bans</td>
+            </tr>
+            <tr>
+              <td><strong>Free Email Sender Software</strong></td>
+              <td class="col-nova">✔ Included on 100K+ Plans</td>
+              <td style="color:var(--text-body);">Extra Monthly Cost</td>
+            </tr>
+            <tr>
+              <td><strong>Pre-Warmed IP Rotation</strong></td>
+              <td class="col-nova">✔ Automatic IP Rotation</td>
+              <td style="color:var(--text-body);">Shared Blacklist Risk</td>
+            </tr>
+            <tr>
+              <td><strong>SPF, DKIM &amp; DMARC Setup</strong></td>
+              <td class="col-nova">✔ Free Done-For-You Setup</td>
+              <td style="color:var(--text-body);">Manual Setup Required</td>
+            </tr>
+            <tr>
+              <td><strong>Global Payment Currency</strong></td>
+              <td class="col-nova">✔ Fast USDT Payments</td>
+              <td style="color:var(--text-body);">Card &amp; Banking Restrictions</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section id="faq" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="pill">FAQ</span>
+        <h2>Frequently Asked Questions</h2>
+      </div>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary>How fast is my SMTP server activated after USDT payment? <span>+</span></summary>
+          <p>Once your USDT payment is confirmed on WhatsApp, our team configures your SMTP credentials and DNS records (SPF, DKIM, DMARC) within 30 to 60 minutes.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Can I use EmailNova SMTP with third-party email software? <span>+</span></summary>
+          <p>Yes! You get standard SMTP host, port, username, and password credentials compatible with Mailwizz, Mumara, GMass, or custom scripts—plus our free sender software.</p>
+        </details>
+
+        <details class="faq-item">
+          <summary>Which USDT networks are supported? <span>+</span></summary>
+          <p>We accept USDT via TRC20 (TRON), BEP20 (BSC), ERC20, and Binance Pay ID.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a href="#home" class="brand" style="margin-bottom: 14px;">
+            <div class="brand-logo">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+            </div>
+            Email<span>Nova</span>
+          </a>
+          <p style="font-size: 0.92rem; margin-bottom: 16px;">
+            Complete Email Marketing Solutions Under One Roof. High-deliverability bulk SMTP servers, email validation, and campaign automation for global businesses.
+          </p>
+          <span style="display:inline-block; background:rgba(37,99,235,0.2); color:#93C5FD; border:1px solid rgba(59,130,246,0.35); font-size:0.8rem; font-weight:700; padding:6px 12px; border-radius:8px;">
+            Payments Accepted: USDT Only
+          </span>
+        </div>
+
+        <div>
+          <h4>Quick Links</h4>
+          <ul>
+            <li><a href="#solutions">Our Solutions</a></li>
+            <li><a href="#why-us">Why Choose Us</a></li>
+            <li><a href="#pricing">USDT Pricing</a></li>
+            <li><a href="#verification">Verification Offer</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4>Contact EmailNova</h4>
+          <ul>
+            <li>💬 <a href="https://wa.me" target="_blank">+91 8603657186</a></li>
+            <li>✉️ <a href="mailto:sales.emailnova@gmail.com">sales.emailnova@gmail.com</a></li>
+            <li>🎧 24/7 Priority Technical Support</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>&copy; <span id="year"></span> EmailNova. All Rights Reserved.</div>
+        <div>Complete Email Marketing Solutions Under One Roof</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- FLOATING WHATSAPP -->
+  <a href="https://wa.me." target="_blank" class="wa-float" aria-label="Chat on WhatsApp">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M20.52 3.48A11.86 11.86 0 0 0 12.07 0C5.49 0 .16 5.33.16 11.9c0 2.1.55 4.15 1.59 5.95L0 24l6.33-1.66a11.86 11.86 0 0 0 5.74 1.46h.01c6.58 0 11.91-5.33 11.91-11.9 0-3.18-1.24-6.17-3.47-8.42zM12.08 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.76.99 1-3.66-.24-.38a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 0 1 2.9 7c0 5.46-4.44 9.89-9.89 9.89zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.61-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35z"/></svg>
+  </a>
+
+  <!-- ORDER MODAL -->
+  <div class="modal-overlay" id="orderModal">
+    <div class="modal-box">
+      <div class="modal-top">
+        <span>Quick USDT Order</span>
+        <button type="button" class="modal-close-btn" id="closeModal" aria-label="Close">&times;</button>
+      </div>
+      <form class="modal-form" id="orderForm">
+        <div class="input-group">
+          <label for="planInput">Selected Package (USDT)</label>
+          <input type="text" id="planInput" readonly />
+        </div>
+        <div class="input-group">
+          <label for="nameInput">Your Name / Brand *</label>
+          <input type="text" id="nameInput" placeholder="Enter your name" required />
+        </div>
+        <div class="input-group">
+          <label for="domainInput">Sending Domain (Optional)</label>
+          <input type="text" id="domainInput" placeholder="e.g., yourdomain.com" />
+        </div>
+        <button type="submit" class="btn btn-wa btn-full">Proceed to WhatsApp Checkout</button>
+      </form>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn.addEventListener('click', function () {
+      mobileMenu.classList.toggle('open');
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () {
+        mobileMenu.classList.remove('open');
+      });
+    });
+
+    const modal = document.getElementById('orderModal');
+    const planInput = document.getElementById('planInput');
+    const closeModal = document.getElementById('closeModal');
+
+    document.querySelectorAll('.order-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        planInput.value = this.getAttribute('data-plan');
+        modal.classList.add('open');
+      });
+    });
+
+    closeModal.addEventListener('click', function () {
+      modal.classList.remove('open');
+    });
+
+    modal.addEventListener('click', function (e) {
+      if (e.target === modal) {
+        modal.classList.remove('open');
+      }
+    });
+
+    document.getElementById('orderForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const plan = planInput.value;
+      const name = document.getElementById('nameInput').value.trim();
+      const domain = document.getElementById('domainInput').value.trim() || 'Not specified';
+
+      const text = 'Hello EmailNova!%0A*New Order Request*%0A- *Plan:* ' + encodeURIComponent(plan) + '%0A- *Name:* ' + encodeURIComponent(name) + '%0A- *Domain:* ' + encodeURIComponent(domain) + '%0APlease share USDT payment details.';
+      window.open('https://wa.me' + text, '_blank');
+      modal.classList.remove('open');
+    });
+  </script>
+</body>
+</html>
